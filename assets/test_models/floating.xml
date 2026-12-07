@@ -1,0 +1,60 @@
+<!--
+  Small floating-base robot covering the M1 feature set: free joint, hinge and slide joints,
+  sphere/capsule colliders against a floor plane, inertia inferred from geoms, a joint-less
+  foot body fused into its shin, joint limits, motor and position (kp, kv) actuators,
+  a visual-only box, and a keyframe.
+-->
+<mujoco model="floating">
+  <option timestep="0.002"/>
+  <default>
+    <joint damping="0.2" armature="0.02" limited="true" range="-1.5 1.5"/>
+    <geom type="capsule" size="0.04" density="800"/>
+    <default class="visual">
+      <geom type="box" contype="0" conaffinity="0" density="0"/>
+    </default>
+    <position kp="40" kv="1.5"/>
+  </default>
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 0.05"/>
+    <body name="torso" pos="0 0 0.6" quat="0.98 0 0.199 0">
+      <freejoint name="root"/>
+      <geom name="torso_geom" fromto="-0.15 0 0 0.15 0 0" size="0.08"/>
+      <geom name="head" type="sphere" pos="0.2 0 0.05" size="0.06"/>
+      <geom name="torso_box" class="visual" size="0.1 0.05 0.02"/>
+      <body name="slider" pos="0 0 -0.05">
+        <joint name="slide" type="slide" axis="0 0.3 1" range="-0.1 0.1"/>
+        <geom name="slider_geom" type="sphere" size="0.03"/>
+        <body name="thigh_l" pos="0 0.1 0">
+          <joint name="hip_l" axis="0 1 0" pos="0 0 0.02"/>
+          <geom name="thigh_l_geom" fromto="0 0 0 0 0 -0.25"/>
+          <body name="shin_l" pos="0 0 -0.25" euler="0.1 0 0">
+            <joint name="knee_l" axis="0 1 0" range="-2.5 0"/>
+            <geom name="shin_l_geom" fromto="0 0 0 0 0 -0.25" size="0.035"/>
+            <body name="foot_l" pos="0 0 -0.25" euler="0 0.3 0">
+              <geom name="foot_l_heel" type="sphere" pos="-0.04 0 -0.02" size="0.025"/>
+              <geom name="foot_l_toe" type="sphere" pos="0.08 0 -0.02" size="0.025"/>
+            </body>
+          </body>
+        </body>
+        <body name="thigh_r" pos="0 -0.1 0">
+          <joint name="hip_r" axis="0 1 0" pos="0 0 0.02"/>
+          <geom name="thigh_r_geom" fromto="0 0 0 0.02 0 -0.25"/>
+          <body name="shin_r" pos="0.02 0 -0.25">
+            <joint name="knee_r" axis="0 1 0" range="-2.5 0"/>
+            <geom name="shin_r_geom" fromto="0 0 0 0 0 -0.25" size="0.035"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="hip_l" joint="hip_l" ctrlrange="-1 1" forcerange="-15 15"/>
+    <position name="knee_l" joint="knee_l" kp="60" kv="2" ctrlrange="-2 0" forcerange="-20 20"/>
+    <position name="hip_r" joint="hip_r" gear="1.5" ctrlrange="-1 1"/>
+    <motor name="knee_r" joint="knee_r" gear="2" ctrlrange="-5 5"/>
+    <motor name="slide" joint="slide" ctrlrange="-30 30"/>
+  </actuator>
+  <keyframe>
+    <key name="crouch" qpos="0 0 0.55 1 0 0 0  0  0.3 -0.6  0.3 -0.6"/>
+  </keyframe>
+</mujoco>

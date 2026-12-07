@@ -1,0 +1,50 @@
+<!--
+  5-link fixed-base hinge chain built to stress the loader and the reference dynamics:
+  a joint-less base welded to the world, non-axis-aligned joint axes, joint anchors offset
+  from the body origin, rotated and off-diagonal inertias, a nonzero joint ref, degree
+  angles, default classes, and a joint-less bracket body that gets fused into its parent.
+-->
+<mujoco model="chain5">
+  <compiler angle="degree"/>
+  <option timestep="0.001" integrator="Euler"/>
+  <default>
+    <joint type="hinge" damping="0.1" armature="0.01"/>
+    <geom type="capsule" size="0.04" contype="0" conaffinity="0"/>
+    <default class="heavy">
+      <joint armature="0.05"/>
+    </default>
+  </default>
+  <worldbody>
+    <body name="base" pos="0 0 1.5" euler="0 0 30">
+      <geom type="sphere" size="0.08"/>
+      <body name="link1">
+        <joint name="j1" axis="0 0 1" class="heavy"/>
+        <inertial pos="0.15 0 0" mass="1.2" fullinertia="0.004 0.02 0.021 0.001 0 0.0005"/>
+        <geom fromto="0 0 0 0.3 0 0"/>
+        <body name="link2" pos="0.3 0 0" quat="0.9659 0 0.2588 0">
+          <joint name="j2" axis="0 1 0" pos="0.02 0 0"/>
+          <inertial pos="0.12 0.01 0" quat="0.98 0.1 0.1 0.1" mass="0.9" diaginertia="0.003 0.012 0.013"/>
+          <geom fromto="0 0 0 0.25 0 0"/>
+          <body name="bracket" pos="0.25 0 0" euler="10 20 0">
+            <inertial pos="0.02 0 0.01" mass="0.3" diaginertia="0.0004 0.0005 0.0006"/>
+            <body name="link3" pos="0.05 0 0">
+              <joint name="j3" axis="1 1 0" ref="15"/>
+              <inertial pos="0.1 0 0.02" mass="0.7" diaginertia="0.002 0.008 0.009"/>
+              <geom fromto="0 0 0 0.2 0 0"/>
+              <body name="link4" pos="0.2 0 0" euler="0 0 -40">
+                <joint name="j4" axis="0 0.6 0.8" pos="0 0.01 0" class="heavy"/>
+                <inertial pos="0.08 0 0" mass="0.5" diaginertia="0.001 0.004 0.0045"/>
+                <geom fromto="0 0 0 0.16 0 0"/>
+                <body name="link5" pos="0.16 0 0">
+                  <joint name="j5" axis="1 0 0"/>
+                  <inertial pos="0.05 0.02 -0.01" mass="0.3" diaginertia="0.0005 0.001 0.0012"/>
+                  <geom fromto="0 0 0 0.1 0 0"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

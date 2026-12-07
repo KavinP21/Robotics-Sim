@@ -1,0 +1,10 @@
+<mujoco model="sphere">
+  <option timestep="0.001"/>
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 0.05"/>
+    <body name="ball" pos="0 0 0.1">
+      <freejoint/>
+      <geom type="sphere" size="0.1" density="1000"/>
+    </body>
+  </worldbody>
+</mujoco>

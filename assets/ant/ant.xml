@@ -1,0 +1,85 @@
+<!--
+  Four-legged walker used as the stepping stone before the G1. Each leg has a hip that
+  swings around the vertical axis and a knee that lifts the shin. Torque motors only.
+  Everything is spheres and capsules so the whole thing runs in our contact model.
+-->
+<mujoco model="ant">
+  <compiler angle="radian"/>
+  <option timestep="0.001"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="grid" texture="grid" texrepeat="1 1" texuniform="true" reflectance="0.1"/>
+    <material name="body" rgba="0.8 0.6 0.4 1"/>
+  </asset>
+  <default>
+    <joint damping="0.5" armature="0.02" limited="true"/>
+    <geom type="capsule" size="0.04" density="300" friction="1 0.005 0.0001" material="body"/>
+    <motor ctrlrange="-1 1" gear="40"/>
+    <default class="hip">
+      <joint axis="0 0 1" range="-0.6 0.6"/>
+    </default>
+    <default class="knee">
+      <joint range="0.6 1.5"/>
+    </default>
+  </default>
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 0.05" material="grid"/>
+    <light pos="0 0 4" dir="0 0 -1" directional="true"/>
+    <body name="torso" pos="0 0 0.36">
+      <freejoint name="root"/>
+      <geom name="torso" type="sphere" size="0.2"/>
+      <site name="imu" pos="0 0 0"/>
+
+      <body name="fl_hip" pos="0.14 0.14 0" euler="0 0 0.785398">
+        <joint name="fl_hip" class="hip"/>
+        <geom fromto="0 0 0 0.2 0 0"/>
+        <body name="fl_shin" pos="0.2 0 0">
+          <joint name="fl_knee" class="knee" axis="0 1 0"/>
+          <geom fromto="0 0 0 0.35 0 0"/>
+        </body>
+      </body>
+      <body name="fr_hip" pos="0.14 -0.14 0" euler="0 0 -0.785398">
+        <joint name="fr_hip" class="hip"/>
+        <geom fromto="0 0 0 0.2 0 0"/>
+        <body name="fr_shin" pos="0.2 0 0">
+          <joint name="fr_knee" class="knee" axis="0 1 0"/>
+          <geom fromto="0 0 0 0.35 0 0"/>
+        </body>
+      </body>
+      <body name="bl_hip" pos="-0.14 0.14 0" euler="0 0 2.356194">
+        <joint name="bl_hip" class="hip"/>
+        <geom fromto="0 0 0 0.2 0 0"/>
+        <body name="bl_shin" pos="0.2 0 0">
+          <joint name="bl_knee" class="knee" axis="0 1 0"/>
+          <geom fromto="0 0 0 0.35 0 0"/>
+        </body>
+      </body>
+      <body name="br_hip" pos="-0.14 -0.14 0" euler="0 0 -2.356194">
+        <joint name="br_hip" class="hip"/>
+        <geom fromto="0 0 0 0.2 0 0"/>
+        <body name="br_shin" pos="0.2 0 0">
+          <joint name="br_knee" class="knee" axis="0 1 0"/>
+          <geom fromto="0 0 0 0.35 0 0"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="fl_hip" joint="fl_hip"/>
+    <motor name="fl_knee" joint="fl_knee"/>
+    <motor name="fr_hip" joint="fr_hip"/>
+    <motor name="fr_knee" joint="fr_knee"/>
+    <motor name="bl_hip" joint="bl_hip"/>
+    <motor name="bl_knee" joint="bl_knee"/>
+    <motor name="br_hip" joint="br_hip"/>
+    <motor name="br_knee" joint="br_knee"/>
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0 0.36 1 0 0 0  0 1.0  0 1.0  0 1.0  0 1.0"/>
+  </keyframe>
+</mujoco>

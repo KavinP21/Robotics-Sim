@@ -1,0 +1,302 @@
+[
+  {
+    "name": "k15000_dt0.5ms",
+    "contact_stiffness": 15000.0,
+    "dt": 0.0005,
+    "substeps": 40,
+    "physics_steps_per_s": 1221171.5758620847,
+    "train_wall_s": 1251.328353069839,
+    "samples_per_s": 628477.7277448197,
+    "time_to_threshold_s": 121.24809764698148,
+    "final_metric": 0.9297176241874695,
+    "ours": {
+      "tracking_error": 0.10280266192342553,
+      "falls_per_min": 0.0,
+      "seconds": 223.99999999999594,
+      "falls": 0
+    },
+    "mujoco": {
+      "tracking_error": 0.6796029296038406,
+      "falls_per_min": 6.964285714284446,
+      "seconds": 224.00000000004079,
+      "falls": 26
+    },
+    "error_ratio": 6.610752259606424,
+    "wall_s": 1313.8988741539652
+  },
+  {
+    "name": "k15000_dt1ms",
+    "contact_stiffness": 15000.0,
+    "dt": 0.001,
+    "substeps": 20,
+    "physics_steps_per_s": 2433983.5106093464,
+    "train_wall_s": 925.5329927580897,
+    "samples_per_s": 849707.1483712661,
+    "time_to_threshold_s": 92.25013953109737,
+    "final_metric": 0.9191601157188416,
+    "ours": {
+      "tracking_error": 0.12719106593657106,
+      "falls_per_min": 0.0,
+      "seconds": 223.99999999999594,
+      "falls": 0
+    },
+    "mujoco": {
+      "tracking_error": 0.47169456905297313,
+      "falls_per_min": 1.0714285714283764,
+      "seconds": 224.00000000004079,
+      "falls": 4
+    },
+    "error_ratio": 3.708551112294338,
+    "wall_s": 986.5010584939737
+  },
+  {
+    "name": "k15000_dt2ms",
+    "contact_stiffness": 15000.0,
+    "dt": 0.002,
+    "substeps": 10,
+    "physics_steps_per_s": 4820416.396990302,
+    "train_wall_s": 772.9423107350012,
+    "samples_per_s": 1017452.3882023889,
+    "time_to_threshold_s": 112.95215555396862,
+    "final_metric": 0.9187924027442932,
+    "ours": {
+      "tracking_error": 0.1408682302846795,
+      "falls_per_min": 0.0,
+      "seconds": 223.99999999999594,
+      "falls": 0
+    },
+    "mujoco": {
+      "tracking_error": 0.37103208939993887,
+      "falls_per_min": 0.8035714285712823,
+      "seconds": 224.00000000004079,
+      "falls": 3
+    },
+    "error_ratio": 2.6338947302037017,
+    "wall_s": 809.3917921200627
+  },
+  {
+    "name": "k30000_dt0.5ms",
+    "contact_stiffness": 30000.0,
+    "dt": 0.0005,
+    "substeps": 40,
+    "physics_steps_per_s": 1221234.2006086572,
+    "train_wall_s": 1257.5844061839161,
+    "samples_per_s": 625351.2655952795,
+    "time_to_threshold_s": 80.42737674585078,
+    "final_metric": 0.924829226732254,
+    "ours": {
+      "tracking_error": 0.11241776684919993,
+      "falls_per_min": 0.0,
+      "seconds": 223.99999999999594,
+      "falls": 0
+    },
+    "mujoco": {
+      "tracking_error": 0.27688462879708303,
+      "falls_per_min": 0.0,
+      "seconds": 224.00000000004079,
+      "falls": 0
+    },
+    "error_ratio": 2.462997056048117,
+    "wall_s": 1300.104761812021
+  },
+  {
+    "name": "k30000_dt1ms",
+    "contact_stiffness": 30000.0,
+    "dt": 0.001,
+    "substeps": 20,
+    "physics_steps_per_s": 2431581.34843143,
+    "train_wall_s": 924.5465633029817,
+    "samples_per_s": 850613.7291673428,
+    "time_to_threshold_s": 49.022029054001905,
+    "final_metric": 0.9184616923332214,
+    "ours": {
+      "tracking_error": 0.1291148945263454,
+      "falls_per_min": 0.0,
+      "seconds": 223.99999999999594,
+      "falls": 0
+    },
+    "mujoco": {
+      "tracking_error": 0.7557083778482463,
+      "falls_per_min": 14.99999999999727,
+      "seconds": 224.00000000004079,
+      "falls": 56
+    },
+    "error_ratio": 5.85299148189326,
+    "wall_s": 950.5211393520003
+  },
+  {
+    "name": "k30000_dt2ms",
+    "contact_stiffness": 30000.0,
+    "dt": 0.002,
+    "substeps": 10,
+    "physics_steps_per_s": 4812857.411620909,
+    "train_wall_s": 775.4493098119274,
+    "samples_per_s": 1014163.0020803504,
+    "time_to_threshold_s": 116.60603427083697,
+    "final_metric": 0.9202945411205292,
+    "ours": {
+      "tracking_error": 0.14013790207959356,
+      "falls_per_min": 0.0,
+      "seconds": 223.99999999999594,
+      "falls": 0
+    },
+    "mujoco": {
+      "tracking_error": 0.2986302496695758,
+      "falls_per_min": 0.0,
+      "seconds": 224.00000000004079,
+      "falls": 0
+    },
+    "error_ratio": 2.1309741707133876,
+    "wall_s": 812.3798721471103
+  },
+  {
+    "name": "k60000_dt0.5ms",
+    "contact_stiffness": 60000.0,
+    "dt": 0.0005,
+    "substeps": 40,
+    "physics_steps_per_s": 1219705.3154909639,
+    "train_wall_s": 1255.84386948694,
+    "samples_per_s": 626217.9711250948,
+    "time_to_threshold_s": 75.94351082807407,
+    "final_metric": 0.9236017346382142,
+    "ours": {
+      "tracking_error": 0.10809712790307545,
+      "falls_per_min": 0.0,
+      "seconds": 223.99999999999594,
+      "falls": 0
+    },
+    "mujoco": {
+      "tracking_error": 0.5144427971895008,
+      "falls_per_min": 6.964285714284446,
+      "seconds": 224.00000000004079,
+      "falls": 26
+    },
+    "error_ratio": 4.7590792389116245,
+    "wall_s": 1298.379521904979
+  },
+  {
+    "name": "k60000_dt1ms",
+    "contact_stiffness": 60000.0,
+    "dt": 0.001,
+    "substeps": 20,
+    "physics_steps_per_s": 2430112.1421511057,
+    "train_wall_s": 936.5643254120369,
+    "samples_per_s": 839698.86388104,
+    "time_to_threshold_s": 74.3587331919698,
+    "final_metric": 0.917121309041977,
+    "ours": {
+      "tracking_error": 0.14969396011105607,
+      "falls_per_min": 0.0,
+      "seconds": 223.99999999999594,
+      "falls": 0
+    },
+    "mujoco": {
+      "tracking_error": 0.5964695973546865,
+      "falls_per_min": 10.714285714283763,
+      "seconds": 224.00000000004079,
+      "falls": 40
+    },
+    "error_ratio": 3.984593612943189,
+    "wall_s": 967.203776890994
+  },
+  {
+    "name": "k60000_dt2ms",
+    "contact_stiffness": 60000.0,
+    "dt": 0.002,
+    "substeps": 10,
+    "physics_steps_per_s": 4820656.933451483,
+    "train_wall_s": 769.7675345640164,
+    "samples_per_s": 1021648.6987145048,
+    "time_to_threshold_s": 107.97013699205127,
+    "final_metric": 0.9159267902374267,
+    "ours": {
+      "tracking_error": 0.15344043412733646,
+      "falls_per_min": 0.0,
+      "seconds": 223.99999999999594,
+      "falls": 0
+    },
+    "mujoco": {
+      "tracking_error": 0.3460768936704179,
+      "falls_per_min": 4.285714285713506,
+      "seconds": 224.00000000004079,
+      "falls": 16
+    },
+    "error_ratio": 2.2554478266349087,
+    "wall_s": 809.982755231089
+  },
+  {
+    "name": "k120000_dt0.5ms",
+    "contact_stiffness": 120000.0,
+    "dt": 0.0005,
+    "substeps": 40,
+    "physics_steps_per_s": 1222503.903183753,
+    "train_wall_s": 1260.9440987580456,
+    "samples_per_s": 623685.0632590203,
+    "time_to_threshold_s": 92.65530091803521,
+    "final_metric": 0.9268068194389343,
+    "ours": {
+      "tracking_error": 0.1212409108061166,
+      "falls_per_min": 0.0,
+      "seconds": 223.99999999999594,
+      "falls": 0
+    },
+    "mujoco": {
+      "tracking_error": 0.45722641020170635,
+      "falls_per_min": 1.8749999999996587,
+      "seconds": 224.00000000004079,
+      "falls": 7
+    },
+    "error_ratio": 3.771222165535227,
+    "wall_s": 1307.9701648909831
+  },
+  {
+    "name": "k120000_dt1ms",
+    "contact_stiffness": 120000.0,
+    "dt": 0.001,
+    "substeps": 20,
+    "physics_steps_per_s": 2427739.589451628,
+    "train_wall_s": 929.9932355029741,
+    "samples_per_s": 845631.9572847957,
+    "time_to_threshold_s": 79.51425391505472,
+    "final_metric": 0.9253319025039672,
+    "ours": {
+      "tracking_error": 0.11699512054522833,
+      "falls_per_min": 0.0,
+      "seconds": 223.99999999999594,
+      "falls": 0
+    },
+    "mujoco": {
+      "tracking_error": 0.6023170234745235,
+      "falls_per_min": 8.839285714284104,
+      "seconds": 224.00000000004079,
+      "falls": 33
+    },
+    "error_ratio": 5.148223452974502,
+    "wall_s": 964.167016551015
+  },
+  {
+    "name": "k120000_dt2ms",
+    "contact_stiffness": 120000.0,
+    "dt": 0.002,
+    "substeps": 10,
+    "physics_steps_per_s": 4806762.097476713,
+    "train_wall_s": 769.2409484231612,
+    "samples_per_s": 1022348.0713189776,
+    "time_to_threshold_s": 116.57678668014705,
+    "final_metric": 0.9097578465938568,
+    "ours": {
+      "tracking_error": 0.1420634046658164,
+      "falls_per_min": 0.0,
+      "seconds": 223.99999999999594,
+      "falls": 0
+    },
+    "mujoco": {
+      "tracking_error": 0.3000789185498087,
+      "falls_per_min": 0.0,
+      "seconds": 224.00000000004079,
+      "falls": 0
+    },
+    "error_ratio": 2.112288659107537,
+    "wall_s": 814.1201134700095
+  }
+]

@@ -1,0 +1,27 @@
+[project]
+name = "gpusim"
+version = "0.1.0"
+description = "GPU-parallel rigid-body simulator (Featherstone ABA + compliant contact) for humanoid RL"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "mujoco>=4.0",
+]
+
+[project.optional-dependencies]
+# Installed on PACE ICE for M2+; not needed for the CPU-side M0/M1 work.
+torch = ["torch>=2.4", "ninja>=1.11"]
+mjx = ["mujoco-mjx>=4.0", "jax[cuda12]>=0.7"]
+viz = ["imageio>=2.34", "imageio-ffmpeg>=0.5", "matplotlib>=3.8"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "gpu: needs a CUDA GPU (run on PACE ICE)",
+    "reference: exercises the fp64 reference in sim/reference",
+    "slow: takes more than ~10 s (G1 in the numpy reference)",
+]
